@@ -69,7 +69,7 @@ struct ContentView: View {
         .alert("Can't go Negative", isPresented: $showAlertfor_negativevalue) {
             Button("Ok", role: .cancel){}
         }
-// Alter to show when user tap on Reset button
+// Alert to show when user tap on Reset button
         .alert("Reset Counter?", isPresented: $showAlertfor_counterReset) {
             Button("Reset", role: .destructive){
                 count = 0
