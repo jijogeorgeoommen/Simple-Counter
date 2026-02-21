@@ -17,6 +17,7 @@ struct ContentView: View {
             VStack(spacing : 40) {
                 HStack{
                     Spacer()
+     // Code to Hide Reset Button when count is 0 and Show Reset if count is more than 0
                     if count > 0 {
                         Button {
                             showAlertfor_counterReset = true
@@ -28,12 +29,14 @@ struct ContentView: View {
                         .transition(.opacity.combined(with: .scale))
                     }
                 }.animation(.spring(), value: count)
+    // Title - Counter
                 Text("Counter")
                     .font(.title)
                     .tracking(4)
                     .foregroundColor(.gray)
-                
+    // Field To show the count
                 Text("\(count)").font(.system(size: 150, weight: .bold, design: .rounded)).foregroundColor(.white)
+    // Buttons to increment and decrement count
                 HStack (spacing: 10){
                     Button(action:{
                         if count > 0 {
@@ -62,9 +65,11 @@ struct ContentView: View {
             }
             .padding()
         }
+ // Alert  to show alert if user tap on "-" button when count is 0
         .alert("Can't go Negative", isPresented: $showAlertfor_negativevalue) {
             Button("Ok", role: .cancel){}
         }
+// Alter to show when user tap on Reset button
         .alert("Reset Counter?", isPresented: $showAlertfor_counterReset) {
             Button("Reset", role: .destructive){
                 count = 0
